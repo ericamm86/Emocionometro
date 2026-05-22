@@ -2,6 +2,8 @@
 
 Sistema fullstack para monitoramento emocional diario. Usuarios podem criar conta, registrar humor, estresse, energia, anotacoes e acompanhar indicadores em um dashboard com graficos.
 
+O projeto tambem inclui deteccao de emocoes em tempo real pela camera, usando reconhecimento facial para identificar expressoes como felicidade, tristeza, neutralidade e cansaco em uma interface responsiva.
+
 ## Stack
 
 - Frontend: React, Vite, React Router DOM, Axios, Tailwind CSS, Chart.js
