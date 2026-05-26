@@ -36,19 +36,19 @@ export default function EmotionForm({ onCreated }) {
   }
 
   return (
-    <form className="panel p-5" onSubmit={handleSubmit}>
+    <form className="panel p-4 sm:p-5" onSubmit={handleSubmit}>
       <div className="flex flex-col gap-1">
         <h2 className="text-lg font-semibold text-white">Registro diario</h2>
         <p className="text-sm text-muted">Registre como voce chegou ate aqui hoje.</p>
       </div>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-3">
+      <div className="mt-5 grid gap-4 md:grid-cols-3">
         <RangeField label="Humor" value={form.humor} onChange={(value) => updateField("humor", value)} />
         <RangeField label="Estresse" value={form.estresse} onChange={(value) => updateField("estresse", value)} />
         <RangeField label="Energia" value={form.energia} onChange={(value) => updateField("energia", value)} />
       </div>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-[11rem_1fr]">
+      <div className="mt-4 grid gap-4 md:grid-cols-[11rem_minmax(0,1fr)]">
         <label className="block">
           <span className="label">Data</span>
           <input
@@ -82,7 +82,7 @@ export default function EmotionForm({ onCreated }) {
 
 function RangeField({ label, value, onChange }) {
   return (
-    <label className="block rounded-lg border border-line bg-[#10161d] p-4">
+    <label className="block min-w-0 rounded-lg border border-line bg-[#10161d] p-4">
       <span className="flex items-center justify-between text-sm font-medium text-slate-300">
         {label}
         <strong className="text-lg text-white">{value}</strong>

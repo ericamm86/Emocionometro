@@ -14,6 +14,7 @@
   body {
     margin: 0;
     min-height: 100vh;
+    overflow-x: hidden;
     background:
       radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 28rem),
       radial-gradient(circle at bottom right, rgba(244, 63, 94, 0.10), transparent 24rem),
@@ -31,7 +32,7 @@
 
 @layer components {
   .input {
-    @apply w-full rounded-lg border border-line bg-[#0f151b] px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-teal-400 focus:ring-2 focus:ring-teal-400/15;
+    @apply w-full min-w-0 rounded-lg border border-line bg-[#0f151b] px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-teal-400 focus:ring-2 focus:ring-teal-400/15;
   }
 
   .label {
@@ -39,11 +40,11 @@
   }
 
   .btn-primary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-teal-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-teal-300 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg bg-teal-400 px-4 py-2 text-center text-sm font-semibold text-slate-950 transition hover:bg-teal-300 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-panel px-4 py-2 text-sm font-semibold text-slate-100 transition hover:border-slate-500;
+    @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg border border-line bg-panel px-4 py-2 text-center text-sm font-semibold text-slate-100 transition hover:border-slate-500;
   }
 
   .panel {
@@ -55,7 +56,7 @@
   }
 
   .face-camera {
-    @apply relative min-h-[24rem] overflow-hidden bg-[#05080c];
+    @apply relative min-h-[18rem] overflow-hidden bg-[#05080c] sm:min-h-[22rem] xl:min-h-[24rem];
   }
 
   .face-video,
@@ -72,11 +73,11 @@
   }
 
   .face-placeholder {
-    @apply absolute inset-0 z-20 grid place-items-center gap-3 bg-[radial-gradient(circle_at_30%_20%,rgba(45,212,191,0.20),transparent_18rem),linear-gradient(145deg,rgba(15,23,42,0.96),rgba(3,7,18,0.98))] p-8 text-center text-slate-200;
+    @apply absolute inset-0 z-20 grid place-items-center gap-3 bg-[radial-gradient(circle_at_30%_20%,rgba(45,212,191,0.20),transparent_18rem),linear-gradient(145deg,rgba(15,23,42,0.96),rgba(3,7,18,0.98))] p-5 text-center text-slate-200 sm:p-8;
   }
 
   .face-placeholder strong {
-    @apply text-2xl font-bold text-white;
+    @apply text-xl font-bold text-white sm:text-2xl;
   }
 
   .face-placeholder span {
@@ -84,7 +85,7 @@
   }
 
   .emotion-card {
-    @apply rounded-xl border border-white/10 bg-[#10161d] p-5 transition duration-500;
+    @apply min-w-0 rounded-xl border border-white/10 bg-[#10161d] p-4 transition duration-500 sm:p-5;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--emotion-color) 35%, transparent), 0 18px 60px color-mix(in srgb, var(--emotion-color) 14%, transparent);
   }
 
@@ -104,7 +105,7 @@
   }
 
   .history-pill {
-    @apply grid grid-cols-[1.6rem_1fr_auto] items-center gap-2 rounded-lg border border-white/5 bg-white/[0.03] px-3 py-2 text-sm;
+    @apply grid min-w-0 grid-cols-[1.6rem_minmax(0,1fr)_auto] items-center gap-2 rounded-lg border border-white/5 bg-white/[0.03] px-3 py-2 text-sm;
   }
 
   .history-pill strong {
@@ -129,7 +130,7 @@
 
 @media (max-width: 640px) {
   .face-camera {
-    min-height: 20rem;
+    min-height: 17rem;
   }
 
   .emotion-emoji {
@@ -139,10 +140,11 @@
   }
 
   .history-pill {
-    grid-template-columns: 1.5rem 1fr;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
   }
 
   .history-pill small {
     grid-column: 2;
+    overflow-wrap: anywhere;
   }
 }

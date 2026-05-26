@@ -243,7 +243,7 @@ export default function FaceEmotionDetector({ onCreated }) {
 
   return (
     <section className="face-panel panel overflow-hidden">
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]">
+      <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(19rem,0.85fr)]">
         <div className="face-camera">
           <video ref={videoRef} className="face-video" playsInline muted />
           <canvas ref={canvasRef} className="face-canvas" />
@@ -256,21 +256,21 @@ export default function FaceEmotionDetector({ onCreated }) {
           )}
         </div>
 
-        <div className="flex flex-col justify-between gap-5 p-5">
-          <div>
+        <div className="flex min-w-0 flex-col justify-between gap-5 p-4 sm:p-5">
+          <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full border border-teal-300/25 bg-teal-300/10 px-3 py-1 text-xs font-semibold text-teal-200">
               <ShieldCheck size={14} />
               processamento local
             </span>
-            <h2 className="mt-4 text-2xl font-bold text-white">Camera emocional</h2>
+            <h2 className="mt-4 text-xl font-bold text-white sm:text-2xl">Camera emocional</h2>
             <p className="mt-2 text-sm leading-6 text-muted">{message}</p>
           </div>
 
           <div className="emotion-card" style={{ "--emotion-color": current.color }}>
-            <div className="flex items-center justify-between gap-4">
-              <div>
+            <div className="flex flex-col gap-4 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
+              <div className="min-w-0">
                 <span className="text-sm font-medium text-muted">Emocao atual</span>
-                <strong className="mt-1 block text-3xl text-white">{current.label}</strong>
+                <strong className="mt-1 block text-2xl text-white sm:text-3xl">{current.label}</strong>
               </div>
               <div className="emotion-emoji" aria-label={current.label}>{current.emoji}</div>
             </div>
@@ -309,7 +309,7 @@ export default function FaceEmotionDetector({ onCreated }) {
           </button>
 
           <div className="rounded-lg border border-line bg-[#10161d] p-4">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-col gap-2 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
               <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-200">
                 <History size={16} />
                 Historico rapido

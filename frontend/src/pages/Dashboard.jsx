@@ -42,16 +42,16 @@ export default function Dashboard() {
   const { resumo } = dashboard;
 
   return (
-    <div className="space-y-6">
-      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
+    <div className="mx-auto max-w-[92rem] space-y-5 sm:space-y-6">
+      <header className="flex min-w-0 flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="min-w-0">
           <span className="text-sm font-medium text-teal-300">Painel emocional</span>
-          <h1 className="mt-2 text-3xl font-bold tracking-normal text-white">Dashboard</h1>
+          <h1 className="mt-2 text-2xl font-bold tracking-normal text-white sm:text-3xl">Dashboard</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted">
             Medias, tendencias e sinais de crise a partir dos seus registros.
           </p>
         </div>
-        <button className="btn-secondary" onClick={loadDashboard} disabled={loading}>
+        <button className="btn-secondary w-full sm:w-auto" onClick={loadDashboard} disabled={loading}>
           <RefreshCw size={17} className={loading ? "animate-spin" : ""} />
           Atualizar
         </button>

@@ -11,15 +11,15 @@ export default function AppShell({ children }) {
   const { user, logout } = useAuth();
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[17rem_1fr]">
-      <aside className="border-b border-line bg-[#0d1218]/95 px-5 py-4 backdrop-blur lg:min-h-screen lg:border-b-0 lg:border-r lg:p-6">
-        <div className="flex items-center justify-between gap-4 lg:block">
-          <div className="flex items-center gap-3">
-            <div className="grid h-11 w-11 place-items-center rounded-xl bg-teal-400 text-slate-950">
+    <div className="min-h-screen min-w-0 lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <aside className="sticky top-0 z-30 border-b border-line bg-[#0d1218]/95 px-4 py-3 backdrop-blur sm:px-5 lg:static lg:min-h-screen lg:border-b-0 lg:border-r lg:p-6">
+        <div className="flex min-w-0 items-center justify-between gap-3 lg:block">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal-400 text-slate-950 sm:h-11 sm:w-11">
               <Activity size={24} />
             </div>
-            <div>
-              <strong className="block text-lg">Emocionometro</strong>
+            <div className="min-w-0">
+              <strong className="block truncate text-base sm:text-lg">Emocionometro</strong>
               <span className="text-xs text-muted">saude emocional</span>
             </div>
           </div>
@@ -28,7 +28,7 @@ export default function AppShell({ children }) {
           </button>
         </div>
 
-        <nav className="mt-5 flex gap-2 overflow-x-auto lg:mt-10 lg:block lg:space-y-2">
+        <nav className="-mx-1 mt-4 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:mt-10 lg:block lg:space-y-2 lg:overflow-visible lg:px-0 lg:pb-0">
           {navigation.map((item) => {
             const Icon = item.icon;
             return (
@@ -37,7 +37,7 @@ export default function AppShell({ children }) {
                 to={item.to}
                 end={item.to === "/"}
                 className={({ isActive }) => [
-                  "inline-flex min-h-11 items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium transition lg:flex",
+                  "inline-flex min-h-11 shrink-0 items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium transition lg:flex lg:shrink",
                   isActive
                     ? "bg-teal-400 text-slate-950"
                     : "text-slate-300 hover:bg-white/5 hover:text-white"
@@ -61,7 +61,7 @@ export default function AppShell({ children }) {
         </div>
       </aside>
 
-      <main className="px-5 py-6 sm:px-8 lg:px-10 lg:py-8">
+      <main className="min-w-0 px-4 py-5 sm:px-6 sm:py-6 lg:px-10 lg:py-8">
         {children}
       </main>
     </div>

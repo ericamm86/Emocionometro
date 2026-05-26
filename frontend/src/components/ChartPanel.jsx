@@ -73,12 +73,12 @@ export function EmotionLineChart({ title, data = [], period = "semanal" }) {
   };
 
   return (
-    <section className="panel min-h-[22rem] p-5">
-      <div className="mb-5 flex items-center justify-between gap-4">
+    <section className="panel min-h-[20rem] min-w-0 p-4 sm:min-h-[22rem] sm:p-5">
+      <div className="mb-5 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:justify-between">
         <h2 className="text-lg font-semibold text-white">{title}</h2>
-        <span className="rounded-full border border-line px-3 py-1 text-xs text-muted">{period}</span>
+        <span className="w-fit rounded-full border border-line px-3 py-1 text-xs text-muted">{period}</span>
       </div>
-      <div className="h-72">
+      <div className="h-64 sm:h-72">
         {data.length ? <Line options={baseOptions} data={chartData} /> : <EmptyChart />}
       </div>
     </section>
@@ -111,9 +111,9 @@ export function CrisisBarChart({ data = [] }) {
   };
 
   return (
-    <section className="panel min-h-[22rem] p-5">
+    <section className="panel min-h-[20rem] min-w-0 p-4 sm:min-h-[22rem] sm:p-5">
       <h2 className="mb-5 text-lg font-semibold text-white">Crises por horario</h2>
-      <div className="h-72">
+      <div className="h-64 sm:h-72">
         {data.length ? <Bar options={options} data={chartData} /> : <EmptyChart />}
       </div>
     </section>
