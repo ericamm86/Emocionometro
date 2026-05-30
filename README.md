@@ -1,102 +1,88 @@
-# Emocionometro
+# FluidCode
 
-Sistema fullstack para monitoramento emocional diario. Usuarios podem criar conta, registrar humor, estresse, energia, anotacoes e acompanhar indicadores em um dashboard com graficos.
+Proposta comercial interativa para apresentar uma solucao de venda de piscinas com IA.
 
-O projeto tambem inclui deteccao de emocoes em tempo real pela camera, usando reconhecimento facial para identificar expressoes como felicidade, tristeza, neutralidade e cansaco em uma interface responsiva.
+A experiencia mostra como uma empresa pode transformar enderecos em propostas visuais personalizadas, com landing page por token, imagens geradas por IA, QR Code, captura de contato e roteiro de video promocional.
 
-## Stack
+## Entregaveis
 
-- Frontend: React, Vite, React Router DOM, Axios, Tailwind CSS, Chart.js
-- Backend: Node.js, Express, Prisma ORM, JWT, bcrypt
-- Banco: PostgreSQL
+- Proposta comercial responsiva em React.
+- Demo acessivel em `/` e `/000000`.
+- Galeria com imagens de referencia da solucao.
+- Roteiro de video promocional de 60 segundos.
+- Prompts profissionais de geracao de imagem versionados no codigo.
+- Integracao preparada para `POST /v1/images/generations` no endpoint `https://litellm.cogmo.com.br`.
 
-## Estrutura
+## Onde ficam os prompts
+
+Os prompts usados para gerar cada imagem estao em:
 
 ```txt
-frontend/
-  src/
-    components/
-    pages/
-    routes/
-    services/
-    styles/
-
-backend/
-  src/
-    controllers/
-    middlewares/
-    routes/
-    services/
-  prisma/
+frontend/src/data/fluidcode.js
 ```
+
+Cada item define:
+
+- `title`
+- `prompt`
+- `quality`
+- `size`
+- imagem de referencia local
 
 ## Como rodar
 
-### 1. PostgreSQL
-
-Com Docker:
-
 ```bash
-docker compose up -d
-```
-
-Ou use uma instancia local do PostgreSQL e ajuste a `DATABASE_URL`.
-
-### 2. Backend
-
-```bash
-cd backend
-cp .env.example .env
+cd frontend
 npm install
-npm run prisma:generate
-npm run prisma:migrate
 npm run dev
 ```
 
-A API roda por padrao em `http://localhost:3333`.
+Acesse:
 
-### 3. Frontend
+```txt
+http://127.0.0.1:5173/
+http://127.0.0.1:5173/000000
+```
+
+## Configuracao de imagem
+
+O endpoint padrao ja esta definido no codigo:
+
+```txt
+https://litellm.cogmo.com.br
+```
+
+Para sobrescrever via ambiente:
+
+```bash
+VITE_IMAGEGEN_BASE_URL="https://litellm.cogmo.com.br"
+```
+
+A chamada usa JSON no formato OpenAI/LiteLLM com:
+
+- `model`
+- `prompt`
+- `quality`
+- `size`
+- `n`
+
+A chave e enviada no header:
+
+```txt
+Authorization: Bearer <sua-chave>
+```
+
+Para gerar todos os assets finais:
 
 ```bash
 cd frontend
-cp .env.example .env
-npm install
-npm run dev
+npm run generate:images
 ```
 
-A interface roda por padrao em `http://localhost:5173`.
+## Validacao
 
-## Rotas da API
-
-- `POST /register` cria usuario
-- `POST /login` autentica usuario
-- `GET /profile` retorna perfil autenticado
-- `POST /emocao` cria registro emocional
-- `GET /emocoes` lista registros emocionais
-- `GET /dashboard` retorna resumo, historico e dados para graficos
-
-## Modelos
-
-### User
-
-- `id`
-- `nome`
-- `email`
-- `senha`
-
-### RegistroEmocional
-
-- `id`
-- `humor`
-- `estresse`
-- `energia`
-- `anotacao`
-- `data`
-- `userId`
-
-## Observacoes
-
-- Senhas sao criptografadas com bcrypt.
-- Rotas privadas usam JWT no header `Authorization: Bearer <token>`.
-- O frontend armazena sessao em `localStorage`.
-- Valores de humor, estresse e energia devem estar entre 1 e 10.
+```bash
+cd frontend
+npm run lint
+npm run build
+```

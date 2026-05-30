@@ -8,7 +8,7 @@ export default function AuthLayout({ title, subtitle, children }) {
           <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-xl bg-teal-400 text-slate-950 sm:h-14 sm:w-14">
             <Activity size={30} />
           </div>
-          <h1 className="text-2xl font-bold tracking-normal text-white sm:text-3xl">Emocionometro</h1>
+          <h1 className="text-2xl font-bold tracking-normal text-white sm:text-3xl">FluidCode</h1>
           <p className="mt-2 text-sm text-muted">{subtitle}</p>
         </div>
 

@@ -5,19 +5,19 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
-    const storedUser = localStorage.getItem("@emocionometro:user");
+    const storedUser = localStorage.getItem("@fluidcode:user");
     return storedUser ? JSON.parse(storedUser) : null;
   });
   const [loading, setLoading] = useState(false);
 
   const logout = useCallback(() => {
-    localStorage.removeItem("@emocionometro:token");
-    localStorage.removeItem("@emocionometro:user");
+    localStorage.removeItem("@fluidcode:token");
+    localStorage.removeItem("@fluidcode:user");
     setUser(null);
   }, []);
 
   useEffect(() => {
-    const token = localStorage.getItem("@emocionometro:token");
+    const token = localStorage.getItem("@fluidcode:token");
 
     if (!token) {
       return;
@@ -26,7 +26,7 @@ export function AuthProvider({ children }) {
     api.get("/profile")
       .then(({ data }) => {
         setUser(data);
-        localStorage.setItem("@emocionometro:user", JSON.stringify(data));
+        localStorage.setItem("@fluidcode:user", JSON.stringify(data));
       })
       .catch(() => {
         logout();
@@ -34,8 +34,8 @@ export function AuthProvider({ children }) {
   }, [logout]);
 
   const persistSession = useCallback(({ token, user: sessionUser }) => {
-    localStorage.setItem("@emocionometro:token", token);
-    localStorage.setItem("@emocionometro:user", JSON.stringify(sessionUser));
+    localStorage.setItem("@fluidcode:token", token);
+    localStorage.setItem("@fluidcode:user", JSON.stringify(sessionUser));
     setUser(sessionUser);
   }, []);
 

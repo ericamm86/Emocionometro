@@ -1,8 +1,8 @@
-# PRD - Emocionometro
+# PRD - FluidCode
 
 ## 1. Resumo
 
-O Emocionometro e uma aplicacao web fullstack para monitoramento emocional diario. O produto permite que usuarios registrem humor, estresse, energia e anotacoes, acompanhem graficos e historico, e usem a camera do navegador para estimar emocoes em tempo real.
+O FluidCode e uma aplicacao web fullstack para monitoramento emocional diario. O produto permite que usuarios registrem humor, estresse, energia e anotacoes, acompanhem graficos e historico, e usem a camera do navegador para estimar emocoes em tempo real.
 
 O objetivo principal e ajudar o usuario a perceber padroes emocionais ao longo do tempo por meio de registros simples, indicadores claros e visualizacoes acessiveis.
 
@@ -31,7 +31,7 @@ Pessoas costumam perceber mudancas de humor, estresse e energia, mas raramente m
 
 ## 5. Proposta de Valor
 
-O Emocionometro transforma registros emocionais diarios em indicadores visuais, permitindo que o usuario entenda melhor sua rotina emocional sem precisar de planilhas, diarios complexos ou ferramentas clinicas.
+O FluidCode transforma registros emocionais diarios em indicadores visuais, permitindo que o usuario entenda melhor sua rotina emocional sem precisar de planilhas, diarios complexos ou ferramentas clinicas.
 
 ## 6. Escopo do MVP
 

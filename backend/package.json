@@ -1,7 +1,7 @@
 {
-  "name": "emocionometro-backend",
+  "name": "fluidcode-backend",
   "version": "1.0.0",
-  "description": "API REST do Emocionometro para monitoramento emocional.",
+  "description": "API REST do FluidCode.",
   "main": "src/server.js",
   "type": "module",
   "scripts": {

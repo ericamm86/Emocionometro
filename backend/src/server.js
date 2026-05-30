@@ -28,7 +28,7 @@ app.use(express.json());
 app.use(morgan("dev"));
 
 app.get("/health", (req, res) => {
-  res.json({ status: "ok", service: "Emocionometro API" });
+  res.json({ status: "ok", service: "FluidCode API" });
 });
 
 app.use(authRoutes);
@@ -47,7 +47,7 @@ app.use((error, req, res, next) => {
 
 if (!process.env.VERCEL) {
   app.listen(port, () => {
-    console.log(`API Emocionometro rodando na porta ${port}`);
+    console.log(`API FluidCode rodando na porta ${port}`);
   });
 }
 

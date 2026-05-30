@@ -4,147 +4,56 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   * {
     box-sizing: border-box;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     margin: 0;
     min-height: 100vh;
     overflow-x: hidden;
-    background:
-      radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 28rem),
-      radial-gradient(circle at bottom right, rgba(244, 63, 94, 0.10), transparent 24rem),
-      #0b0f14;
-    color: #ecf3f8;
+    background: #f7fbfb;
+    color: #10232b;
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
   input,
-  textarea,
-  button {
+  textarea {
     font: inherit;
   }
-}
 
-@layer components {
-  .input {
-    @apply w-full min-w-0 rounded-lg border border-line bg-[#0f151b] px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-teal-400 focus:ring-2 focus:ring-teal-400/15;
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .label {
-    @apply text-sm font-medium text-slate-300;
-  }
-
-  .btn-primary {
-    @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg bg-teal-400 px-4 py-2 text-center text-sm font-semibold text-slate-950 transition hover:bg-teal-300 disabled:cursor-not-allowed disabled:opacity-60;
-  }
-
-  .btn-secondary {
-    @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-lg border border-line bg-panel px-4 py-2 text-center text-sm font-semibold text-slate-100 transition hover:border-slate-500;
-  }
-
-  .panel {
-    @apply rounded-xl border border-line bg-[rgba(23,29,36,0.88)] shadow-glow backdrop-blur;
-  }
-
-  .face-panel {
-    @apply relative;
-  }
-
-  .face-camera {
-    @apply relative min-h-[18rem] overflow-hidden bg-[#05080c] sm:min-h-[22rem] xl:min-h-[24rem];
-  }
-
-  .face-video,
-  .face-canvas {
-    @apply absolute inset-0 h-full w-full object-cover;
-  }
-
-  .face-video {
-    transform: scaleX(-1);
-  }
-
-  .face-canvas {
-    @apply pointer-events-none z-10;
-  }
-
-  .face-placeholder {
-    @apply absolute inset-0 z-20 grid place-items-center gap-3 bg-[radial-gradient(circle_at_30%_20%,rgba(45,212,191,0.20),transparent_18rem),linear-gradient(145deg,rgba(15,23,42,0.96),rgba(3,7,18,0.98))] p-5 text-center text-slate-200 sm:p-8;
-  }
-
-  .face-placeholder strong {
-    @apply text-xl font-bold text-white sm:text-2xl;
-  }
-
-  .face-placeholder span {
-    @apply max-w-sm text-sm leading-6 text-muted;
-  }
-
-  .emotion-card {
-    @apply min-w-0 rounded-xl border border-white/10 bg-[#10161d] p-4 transition duration-500 sm:p-5;
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--emotion-color) 35%, transparent), 0 18px 60px color-mix(in srgb, var(--emotion-color) 14%, transparent);
-  }
-
-  .emotion-emoji {
-    @apply grid h-20 w-20 shrink-0 place-items-center rounded-2xl text-3xl font-black text-slate-950 transition duration-500;
-    background: var(--emotion-color);
-    animation: emotionPulse 2.4s ease-in-out infinite;
-  }
-
-  .emotion-meter {
-    @apply h-3 overflow-hidden rounded-full bg-white/10;
-  }
-
-  .emotion-meter span {
-    @apply block h-full rounded-full transition-all duration-500;
-    background: linear-gradient(90deg, var(--emotion-color), #ffffff);
-  }
-
-  .history-pill {
-    @apply grid min-w-0 grid-cols-[1.6rem_minmax(0,1fr)_auto] items-center gap-2 rounded-lg border border-white/5 bg-white/[0.03] px-3 py-2 text-sm;
-  }
-
-  .history-pill strong {
-    @apply text-slate-100;
-  }
-
-  .history-pill small {
-    @apply text-xs text-muted;
+  ::selection {
+    background: #44c8a0;
+    color: #06202b;
   }
 }
 
-@keyframes emotionPulse {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
 
-  50% {
-    transform: translateY(-3px) scale(1.04);
-  }
-}
-
-@media (max-width: 640px) {
-  .face-camera {
-    min-height: 17rem;
-  }
-
-  .emotion-emoji {
-    height: 4.25rem;
-    width: 4.25rem;
-    font-size: 1.6rem;
-  }
-
-  .history-pill {
-    grid-template-columns: 1.5rem minmax(0, 1fr);
-  }
-
-  .history-pill small {
-    grid-column: 2;
-    overflow-wrap: anywhere;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

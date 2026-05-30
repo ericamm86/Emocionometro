@@ -19,7 +19,7 @@ export default function AppShell({ children }) {
               <Activity size={24} />
             </div>
             <div className="min-w-0">
-              <strong className="block truncate text-base sm:text-lg">Emocionometro</strong>
+              <strong className="block truncate text-base sm:text-lg">FluidCode</strong>
               <span className="text-xs text-muted">saude emocional</span>
             </div>
           </div>
