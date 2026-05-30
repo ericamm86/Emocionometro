@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import {
   atmosphereShowcases,
-  publicAsset,
 } from "../data/fluidcode";
 
 const metrics = [
@@ -303,7 +302,7 @@ export default function FluidCodePitch() {
                   src={selectedAtmosphere.before}
                   alt={selectedAtmosphere.beforeLabel}
                   onError={(event) => {
-                    event.currentTarget.src = publicAsset("/fluidcode/generated/before-after-luxury-yard.png");
+                    event.currentTarget.src = "/fluidcode/generated/before-after-luxury-yard.png";
                   }}
                   className="h-full w-full object-cover"
                 />
@@ -317,7 +316,7 @@ export default function FluidCodePitch() {
                   src={selectedAtmosphere.after}
                   alt={selectedAtmosphere.afterLabel}
                   onError={(event) => {
-                    event.currentTarget.src = publicAsset("/fluidcode/generated/hero-resort-yard.png");
+                    event.currentTarget.src = "/fluidcode/generated/hero-resort-yard.png";
                   }}
                   className="h-full w-full object-cover"
                 />
@@ -362,7 +361,7 @@ export default function FluidCodePitch() {
 
           <div className="overflow-hidden rounded-lg border border-white/80 bg-white shadow-[0_24px_60px_rgba(11,76,104,0.16)]">
             <img
-              src={publicAsset("/fluidcode/generated/demo-before-after-client-house.png")}
+              src="/fluidcode/generated/demo-before-after-client-house.png"
               alt="Simulação de piscina no terreno do cliente"
               className="aspect-[3/2] w-full object-cover"
             />
@@ -435,10 +434,10 @@ export default function FluidCodePitch() {
             <video
               controls
               preload="metadata"
-              poster={publicAsset("/fluidcode/generated/before-after-satellite.png")}
+              poster="/fluidcode/generated/before-after-satellite.png"
               className="aspect-video w-full bg-black object-contain"
             >
-              <source src={publicAsset("/fluidcode/video/fluidcode-terreno-piscina-ia.mp4")} type="video/mp4" />
+              <source src="/fluidcode/video/fluidcode-terreno-piscina-ia.mp4" type="video/mp4" />
             </video>
           </figure>
 
@@ -504,7 +503,7 @@ function Hero() {
   return (
     <header className="relative min-h-[92vh] overflow-hidden bg-[#061d28] text-white">
       <img
-        src={publicAsset("/fluidcode/generated/hero-resort-yard.png")}
+        src="/fluidcode/generated/hero-resort-yard.png"
         alt="Casa com piscina gerada como proposta visual"
         className="absolute inset-0 h-full w-full object-cover opacity-72"
       />
